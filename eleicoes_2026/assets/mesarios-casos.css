@@ -1,0 +1,64 @@
+.pagina-todos-os-casos .deck,
+.pagina-todos-os-casos .criterio-intervalo {text-align:justify;hyphens:auto}
+.pagina-todos-os-casos .criterio-intervalo {margin:0 0 24px}
+.pagina-todos-os-casos [hidden] {display:none!important}
+.filtros-casos {display:grid;grid-template-columns:minmax(13rem,1.4fr) minmax(9rem,.7fr) minmax(12rem,1.2fr);gap:12px 16px;background:#f6f8f9;border-block:1px solid var(--rule);padding:16px}
+.filtros-casos label {display:grid;align-content:start;gap:4px;font-size:14px;font-weight:650}
+.pagina-todos-os-casos :is(input,select) {color:var(--ink);background:white;border:1px solid #aebbc5;border-radius:3px;min-height:38px;padding:6px 8px;font:inherit;font-weight:400}
+.filtros-casos :is(input,select) {width:100%;min-width:0}
+#estado-casos {margin:19px 0 8px;font-weight:650}
+.acoes-casos,.paginacao-casos {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:14px}
+.acoes-casos {justify-content:space-between;margin:0 0 12px}
+.acoes-casos label,.paginacao-casos label {display:flex;align-items:center;gap:8px}
+.tabela-casos {width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.45}
+.tabela-casos :is(th,td) {padding:12px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tabela-casos thead th {border-top:1px solid var(--rule)}
+.tabela-casos thead th:first-child {width:16%}
+.tabela-casos thead th:nth-child(2) {width:36%}
+.tabela-casos thead th:nth-child(3) {width:20%}
+.tabela-casos tbody th {background:none}
+.tabela-casos .numero-titulo {font:650 1em/1.45 Consolas,"Courier New",monospace;white-space:nowrap}
+.tabela-casos :is(.data-caso,.estabelecimento,.par-intervalo,.detalhe-desfecho) {display:block;color:var(--muted);font-weight:400;font-size:.94em}
+.tabela-casos .par-intervalo {margin-top:3px}
+.tabela-casos .par-intervalo span {display:block}
+.tabela-casos .detalhe-desfecho {margin-top:5px;color:#45505a}
+.tabela-casos .local-registros + .local-registros {margin-top:10px}
+.tabela-casos .secao-registros {margin-top:3px}
+.tabela-casos a {color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.tabela-casos time,.tabela-casos .intervalo {font-variant-numeric:tabular-nums}
+.tabela-casos .log-presenca {font-size:.94em}
+.tabela-casos .desfecho {display:block;font-weight:650}
+.tabela-casos .desfecho[data-grupo="digitacao"] {color:#6d4291}
+.tabela-casos .desfecho[data-grupo="aberto"] {color:#96471e}
+.pagina-todos-os-casos .tabela-casos details {margin-top:6px}
+.pagina-todos-os-casos .tabela-casos details[open] > summary {margin-bottom:5px}
+.tabela-casos summary {cursor:pointer}
+.mesa-comparada + .mesa-comparada {margin-top:10px}
+.mesa-comparada > :is(strong,a) {display:block}
+.registro-comparado {margin-top:5px}
+.paginacao-casos {justify-content:center;margin:20px 0 0}
+.paginacao-casos :is(button,select):disabled {color:#6b747c;background:#f6f7f8;cursor:default}
+@media (min-width:761px) and (max-width:1100px) {
+  .filtros-casos {grid-template-columns:1fr 1fr}
+  .busca-casos {grid-column:1/-1}
+  .tabela-casos :is(th,td) {padding-inline:7px}
+}
+@media (max-width:700px) {
+  .filtros-casos {grid-template-columns:1fr 1.4fr;gap:10px;padding:12px}
+  .busca-casos {grid-column:1/-1}
+  .tabela-casos,.tabela-casos tbody,.tabela-casos tr,.tabela-casos tbody :is(th,td) {display:block;width:100%}
+  .tabela-casos thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tabela-casos tbody tr {border-block-start:1px solid var(--rule);padding:11px 0}
+  .tabela-casos tbody tr:last-child {border-block-end:1px solid var(--rule)}
+  .tabela-casos tbody :is(th,td) {padding:3px 0;border:0}
+  .tabela-casos tbody th {font-size:16px}
+  .tabela-casos tbody .data-caso {display:inline;margin-left:8px;font-size:13px}
+  .tabela-casos tbody td::before {content:attr(data-label);display:block;margin:6px 0 3px;font-size:12px;font-weight:650;color:var(--muted)}
+  .tabela-casos .local-registros + .local-registros {margin-top:5px}
+}
+@media (max-width:460px) {
+  .filtros-casos {grid-template-columns:1fr}
+  .busca-casos {grid-column:auto}
+  .paginacao-casos {gap:6px;justify-content:space-between}
+  .paginacao-casos button {padding-inline:6px}
+}

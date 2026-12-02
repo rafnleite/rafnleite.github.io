@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>Todos os casos de títulos de mesário repetidos | Eleições 2026</title>
+  <link rel="stylesheet" href="../assets/relatorio.css">
+  <link rel="stylesheet" href="../assets/mesarios.css">
+  <link rel="stylesheet" href="../assets/mesarios-casos.css">
+  <script defer src="../assets/mesarios-casos.js"></script>
+  <noscript><style>#estado-casos{display:none}@media(max-width:760px){.mesarios .sidebar{display:block;position:static;width:100%}.mesarios .mobile-nav{display:none}}</style></noscript>
+</head>
+<body class="mesarios pagina-todos-os-casos">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <div class="mobile-nav">
+    <strong>Eleições 2026</strong>
+    <small class="perfis-autor"><a href="https://twitter.com/rafnleite" rel="me" aria-label="Rafael Leite no Twitter (X)"><svg width="20" height="20" aria-hidden="true"><use href="../assets/perfis.svg#twitter"></use></svg></a></small>
+    <button type="button" id="abrir-indice-mesarios" aria-controls="indice-mesarios" aria-expanded="false">Índice ☰</button>
+  </div>
+  <aside class="sidebar" id="indice-mesarios">
+    <div class="identity">
+      <img src="../assets/perfil.jpg" alt="Ilustração de Rafael Leite" width="104" height="104">
+      <strong>Rafael Leite</strong>
+      <small>Análise de dados eleitorais</small>
+      <small class="perfis-autor"><a href="https://twitter.com/rafnleite" rel="me" aria-label="Rafael Leite no Twitter (X)"><svg width="20" height="20" aria-hidden="true"><use href="../assets/perfis.svg#twitter"></use></svg></a></small>
+    </div>
+    <nav aria-label="Índice dos relatórios">
+      <div class="extra">TÍTULOS DE MESÁRIO</div>
+      <a class="tool" href="relatorio.html">Relatório dos mesários</a>
+      <a class="tool active" href="todos_os_casos.html" aria-current="page">Todos os casos</a>
+      <a class="tool" href="sankey_turnos.html">Diagrama de Sankey por turno</a>
+      <a class="tool" href="teste_dv.html">Teste dos dígitos verificadores</a>
+      <a class="tool" href="votos_vizinhas.html">Comparação com urnas vizinhas</a>
+      <a href="../index.html#mesarios">Relatório principal das eleições de 2026</a>
+    </nav>
+  </aside>
+  <main class="main" id="conteudo" tabindex="-1">
+    <header class="masthead">
+      <div class="volta-ao-relatorio"><a href="relatorio.html"><span aria-hidden="true">← </span>Voltar ao relatório dos mesários</a></div>
+      <p class="eyebrow">Eleições 2026 · Mesários</p>
+      <h1>Todos os casos de títulos de mesário repetidos</h1>
+      <p class="deck">Cada linha mostra onde e quando o mesmo título teve presença confirmada em mais de uma seção no mesmo turno e qual foi o desfecho da análise.</p>
+    </header>
+    <p class="criterio-intervalo">Os horários são os dos logs locais. O menor intervalo é a diferença de tempo entre duas presenças em seções distintas. A tolerância de cinco minutos entre os relógios das urnas é usada apenas para avaliar se havia tempo para o deslocamento.</p>
+    <p>Para conferir uma presença, abra o <strong>Log do TSE</strong> da seção e procure a linha indicada ao lado do horário no arquivo <code>logd.dat</code>. Quando o registro está em outro arquivo dentro do pacote, a tabela informa o nome dele.</p>
+    <noscript><p>Ative o JavaScript para consultar a tabela ou <a href="dados/relatorio/desfechos.csv" download>baixe o CSV com os desfechos</a>.</p></noscript>
+    <form class="filtros-casos" id="filtros-casos" role="search" aria-label="Filtrar casos" hidden>
+      <label class="busca-casos" for="busca">Buscar título ou local
+        <input id="busca" type="search" placeholder="Número, município ou escola" autocomplete="off">
+      </label>
+      <label for="turno">Turno
+        <select id="turno"><option value="">Ambos os turnos</option><option value="1">1º turno</option><option value="2">2º turno</option></select>
+      </label>
+      <label for="desfecho">Desfecho
+        <select id="desfecho"><option value="">Todos os desfechos</option></select>
+      </label>
+    </form>
+    <p id="estado-casos" role="status" aria-live="polite" aria-atomic="true">Carregando os casos…</p>
+    <button type="button" id="repetir-carga" hidden>Tentar novamente</button>
+    <div id="resultados-casos" hidden>
+      <div class="acoes-casos">
+        <label for="ordem">Ordenar por
+          <select id="ordem">
+            <option value="local">Turno e município</option>
+            <option value="menor">Menor intervalo</option>
+            <option value="maior">Maior intervalo</option>
+            <option value="titulo">Número do título</option>
+          </select>
+        </label>
+        <label for="pagina" id="seletor-pagina">Página <select id="pagina"></select><span id="paginas-total"></span></label>
+        <button class="baixar-casos" type="button" id="baixar-csv">Baixar tabela completa (CSV)</button>
+      </div>
+      <div id="inicio-tabela" tabindex="-1">
+        <table class="tabela-casos" aria-label="Casos de repetição de título de mesário">
+          <thead><tr><th scope="col">Título e turno</th><th scope="col">Onde e quando apareceu</th><th scope="col">Menor intervalo entre seções</th><th scope="col">Desfecho</th></tr></thead>
+          <tbody id="linhas-casos"></tbody>
+        </table>
+      </div>
+      <nav class="paginacao-casos" aria-label="Paginação dos casos" id="paginacao" hidden>
+        <button type="button" id="anterior">← Anterior</button>
+        <span id="pagina-rodape"></span>
+        <button type="button" id="proxima">Próxima →</button>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
