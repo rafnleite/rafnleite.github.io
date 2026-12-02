@@ -27,9 +27,31 @@
 .tabela-casos a {color:var(--navy);text-decoration:underline;text-underline-offset:2px}
 .tabela-casos time,.tabela-casos .intervalo {font-variant-numeric:tabular-nums}
 .tabela-casos .log-presenca {font-size:.94em}
-.tabela-casos .desfecho {display:block;font-weight:650}
-.tabela-casos .desfecho[data-grupo="digitacao"] {color:#6d4291}
-.tabela-casos .desfecho[data-grupo="aberto"] {color:#96471e}
+.tabela-casos .desfecho {
+  display:inline-block;
+  box-sizing:border-box;
+  max-width:100%;
+  padding:.25em .7em;
+  border:1px solid var(--borda-selo,#c4cbd0);
+  border-radius:.85em;
+  background:var(--fundo-selo,#edf0f2);
+  color:var(--texto-selo,#33404a);
+  font-size:.94em;
+  font-weight:650;
+  line-height:1.35;
+}
+.desfecho[data-desfecho="Mesmo local"] {
+  --texto-selo:#24553f; --fundo-selo:#e3f2e9; --borda-selo:#adcdb9;
+}
+.desfecho[data-desfecho="Deslocamento plausível"] {
+  --texto-selo:#205174; --fundo-selo:#e4eff9; --borda-selo:#aecbdf;
+}
+.desfecho[data-desfecho="Erro de digitação com evidência forte"] {
+  --texto-selo:#5e3681; --fundo-selo:#f0e8f8; --borda-selo:#cdb7de;
+}
+.desfecho[data-desfecho="Sem evidência de erro de digitação"] {
+  --texto-selo:#833e21; --fundo-selo:#fbeadd; --borda-selo:#dfb79e;
+}
 .pagina-todos-os-casos .tabela-casos details {margin-top:6px}
 .pagina-todos-os-casos .tabela-casos details[open] > summary {margin-bottom:5px}
 .tabela-casos summary {cursor:pointer}

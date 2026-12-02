@@ -146,8 +146,7 @@
     const conclusao = elemento("td");
     conclusao.dataset.label = "Desfecho";
     const nome = elemento("strong", rotulo(caso.desfecho), "desfecho");
-    if (caso.explicacao) nome.dataset.grupo = "digitacao";
-    if (caso.grupo) nome.dataset.grupo = "aberto";
+    nome.dataset.desfecho = caso.desfecho;
     conclusao.append(nome);
     if (caso.grupo) conclusao.append(elemento("span", caso.grupo, "detalhe-desfecho"));
     if (caso.explicacao) conclusao.append(elemento("span", caso.explicacao, "detalhe-desfecho"));
